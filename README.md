@@ -84,7 +84,7 @@ sudo apt install -y xdotool xclip imagemagick ffmpeg libnotify-bin
 Install directly from GitHub using `agy`:
 
 ```bash
-agy plugin install https://github.com/<your-username>/<repo-name>
+agy plugin install https://github.com/dipakp-logicrays/agy-inline-image-paste
 ```
 
 Verify the plugin is installed, enabled, and valid:
@@ -151,34 +151,7 @@ What this does:
 
 ---
 
-## 6. Repository Structure
-
-```text
-inline-image-paste/
-├── .gitignore
-├── plugin.json                      # Antigravity plugin manifest
-├── hooks.json                       # Registers SessionStart & PreInvocation hooks
-├── README.md
-├── hooks/
-│   ├── session_start.py             # Tracks conversationId per new session
-│   └── pre_invocation_images.py     # Resolves [@/path/...] tokens before model call
-├── rules/
-│   └── AGENTS.md                    # Agent rules for reading inline image tokens
-├── scripts/
-│   ├── clipboard_to_file.py         # X11 clipboard extractor, converter & 001 counter
-│   ├── agy-paste-image.sh           # Shortcut entrypoint (session key + xdotool type)
-│   └── install-shortcut.sh          # Symlink & Cinnamon Ctrl+Alt+V installer
-└── tests/
-    ├── test_manifest.py
-    ├── test_clipboard_to_file.py
-    ├── test_hooks.py
-    ├── test_x11_scripts.py
-    └── test_integration.py
-```
-
----
-
-## 7. Cache Retention & Environment Variables
+## 6. Cache Retention & Environment Variables
 
 - **Cache directory:** `~/.gemini/antigravity-cli/cache/inline-images/<session-key>/`
 - **Automatic deletion:** Images older than **24 hours** are deleted automatically whenever a new image is pasted (to prevent disk bloat, unlike Claude Code which embeds temporary screenshots inside conversation `.jsonl` transcripts).
@@ -189,7 +162,7 @@ inline-image-paste/
 
 ---
 
-## 8. Running Tests, Updating & Uninstall
+## 7. Running Tests, Updating & Uninstall
 
 ### Run the Test Suite
 ```bash
@@ -199,7 +172,7 @@ python3 -m unittest discover -s ~/.gemini/config/plugins/inline-image-paste/test
 ### Update the Plugin
 Re-run install from the repository and re-apply script permissions if needed:
 ```bash
-agy plugin install https://github.com/<your-username>/<repo-name>
+agy plugin install https://github.com/dipakp-logicrays/agy-inline-image-paste
 chmod +x ~/.gemini/config/plugins/inline-image-paste/scripts/*.sh \
          ~/.gemini/config/plugins/inline-image-paste/scripts/*.py \
          ~/.gemini/config/plugins/inline-image-paste/hooks/*.py
@@ -215,7 +188,7 @@ rm -rf ~/.gemini/antigravity-cli/cache/inline-images
 
 ---
 
-## 9. Troubleshooting
+## 8. Troubleshooting
 
 - **`Missing 'xdotool'` error:** Install it with `sudo apt install -y xdotool`.
 - **`No supported image found in clipboard`:** Ensure your clipboard holds an image or copied image file (not plain text). If using Flameshot on X11, ensure `useJpgForClipboard=false` and `useX11LegacyScreenshot=true` in Flameshot's config (`~/.var/app/org.flameshot.Flameshot/config/flameshot/flameshot.ini` for Flatpak, or `~/.config/flameshot/flameshot.ini` for native).
@@ -224,7 +197,7 @@ rm -rf ~/.gemini/antigravity-cli/cache/inline-images
 
 ---
 
-## 10. Credits
+## 9. Credits
 
 - **Developed by:** Dipak Prajapati
 - **Company:** Logicrays Technologies Pvt. Ltd.
