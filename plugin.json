@@ -1,0 +1,6 @@
+{
+  "name": "inline-image-paste",
+  "version": "1.0.0",
+  "description": "Inline clipboard image pasting ([@/path/to/001.ext]) with per-session 001-based numbering, multi-format support, and PreInvocation resolution for Antigravity CLI.",
+  "author": "Dipak Prajapati (Logicrays Technologies Pvt. Ltd.)"
+}
