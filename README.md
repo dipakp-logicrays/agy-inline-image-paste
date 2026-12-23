@@ -3,7 +3,7 @@
 An **Antigravity CLI (`agy`)** plugin + Linux X11 clipboard helper that lets you paste images **inline inside text** using `Ctrl + Alt + V` — similar to Claude Code's inline `[Image #1]` workflow:
 
 ```text
-> Hello [@/home/<user>/.gemini/antigravity-cli/cache/inline-images/<session>/001.png] world [@/home/<user>/.gemini/antigravity-cli/cache/inline-images/<session>/002.jpg]
+> Hello [@/home/<user>/Pictures/gemini/antigravity-cli/cache/inline-images/<session>/001.png] world [@/home/<user>/Pictures/gemini/antigravity-cli/cache/inline-images/<session>/002.jpg]
 ```
 
 Each `agy` terminal window/tab/session gets its own isolated cache directory and numbers images sequentially starting from **`001`** (`001.<ext>`, `002.<ext>`, ...).
@@ -46,7 +46,7 @@ flowchart TD
 2. **Inline paste (`Ctrl + Alt + V`):**
    - Cinnamon triggers `~/.local/bin/agy-paste-image` ([scripts/agy-paste-image.sh](scripts/agy-paste-image.sh)).
    - It computes a `<session-key>` from the active X11 window ID + window title (falling back to `conversationId` for default-titled sessions).
-   - [scripts/clipboard_to_file.py](scripts/clipboard_to_file.py) reads the clipboard via `xclip` (prioritizing lossless formats first), normalizes exotic formats via `convert`, prunes cache files >24h old, saves `~/.gemini/antigravity-cli/cache/inline-images/<session-key>/001.<ext>`, and prints `[@/abs/path/to/001.<ext>]`.
+   - [scripts/clipboard_to_file.py](scripts/clipboard_to_file.py) reads the clipboard via `xclip` (prioritizing lossless formats first), normalizes exotic formats via `convert`, prunes cache files >24h old, saves `~/Pictures/gemini/antigravity-cli/cache/inline-images/<session-key>/001.<ext>`, and prints `[@/abs/path/to/001.<ext>]`.
    - `xdotool type --clearmodifiers --delay 2 --file -` types the token + trailing space right at your terminal cursor.
 3. **Deterministic image reading (`PreInvocation` + `AGENTS.md`):**
    - On turn start (`invocationNum == 0`), [hooks/pre_invocation_images.py](hooks/pre_invocation_images.py) parses every `[@/abs/path/to/image.<ext>]` token in left-to-right order, checks whether each file exists, deduplicates repeated references, and injects a `systemMessage` telling `agy` which paths to inspect with `read_file` (and never to call `read_file` on missing paths).
@@ -127,7 +127,7 @@ What this does:
 2. Type text in your `agy` terminal prompt, then press **`Ctrl + Alt + V`**.
 3. Your prompt becomes:
    ```text
-   > Check this error [@/home/<user>/.gemini/antigravity-cli/cache/inline-images/<session-key>/001.png] 
+   > Check this error [@/home/<user>/Pictures/gemini/antigravity-cli/cache/inline-images/<session-key>/001.png] 
    ```
 4. Keep typing and press **`Ctrl + Alt + V`** again to insert `002.<ext>`, `003.<ext>`, etc.
 5. Press `Enter` to send—`agy` automatically reads each verified image via `read_file` in exact inline order.
@@ -153,7 +153,7 @@ What this does:
 
 ## 6. Cache Retention & Environment Variables
 
-- **Cache directory:** `~/.gemini/antigravity-cli/cache/inline-images/<session-key>/`
+- **Cache directory:** `~/Pictures/gemini/antigravity-cli/cache/inline-images/<session-key>/`
 - **Automatic deletion:** Images older than **24 hours** are deleted automatically whenever a new image is pasted (to prevent disk bloat, unlike Claude Code which embeds temporary screenshots inside conversation `.jsonl` transcripts).
 - **Optional overrides:**
   - `AGY_PASTE_DELAY_SEC` (default `0.2`): Delay in seconds before `xdotool` types after `Ctrl + Alt + V` is pressed.
@@ -182,7 +182,7 @@ chmod +x ~/.gemini/config/plugins/inline-image-paste/scripts/*.sh \
 ```bash
 agy plugin uninstall inline-image-paste
 rm -f ~/.local/bin/agy-paste-image
-rm -rf ~/.gemini/antigravity-cli/cache/inline-images
+rm -rf ~/Pictures/gemini/antigravity-cli/cache/inline-images
 ```
 *(To also remove the Cinnamon shortcut, open **System Settings → Keyboard → Shortcuts → Custom Shortcuts** and delete `agy-inline-image-paste`.)*
 

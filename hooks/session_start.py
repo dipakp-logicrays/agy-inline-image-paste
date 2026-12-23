@@ -8,7 +8,7 @@ import sys
 import time
 from pathlib import Path
 
-CACHE_DIR = Path.home() / ".gemini" / "antigravity-cli" / "cache" / "inline-images"
+CACHE_DIR = Path.home() / "Pictures" / "gemini" / "antigravity-cli" / "cache" / "inline-images"
 
 
 def main() -> int:

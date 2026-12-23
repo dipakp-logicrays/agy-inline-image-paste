@@ -14,7 +14,7 @@ import time
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
-DEFAULT_CACHE_DIR = Path.home() / ".gemini" / "antigravity-cli" / "cache" / "inline-images"
+DEFAULT_CACHE_DIR = Path.home() / "Pictures" / "gemini" / "antigravity-cli" / "cache" / "inline-images"
 XCLIP_TIMEOUT_SEC = 5
 CONVERT_TIMEOUT_SEC = 10
 DEFAULT_MAX_AGE_HOURS = 24

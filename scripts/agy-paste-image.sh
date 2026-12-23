@@ -34,7 +34,7 @@ derive_session_key() {
   local win_id win_title active_json conv_id
   win_id="$(xdotool getactivewindow 2>/dev/null || echo '0')"
   win_title="$(xdotool getactivewindow getwindowname 2>/dev/null || echo '')"
-  active_json="$HOME/.gemini/antigravity-cli/cache/inline-images/.active_session.json"
+  active_json="$HOME/Pictures/gemini/antigravity-cli/cache/inline-images/.active_session.json"
   conv_id=""
   if [ -f "$active_json" ]; then
     conv_id="$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(d.get("conversationId",""))' "$active_json" 2>/dev/null || true)"

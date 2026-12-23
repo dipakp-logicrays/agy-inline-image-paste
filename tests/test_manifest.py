@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 PLUGIN_ROOT = Path(__file__).resolve().parent.parent
-CACHE_DIR = Path.home() / ".gemini" / "antigravity-cli" / "cache" / "inline-images"
+CACHE_DIR = Path.home() / "Pictures" / "gemini" / "antigravity-cli" / "cache" / "inline-images"
 
 
 class TestPluginManifest(unittest.TestCase):
